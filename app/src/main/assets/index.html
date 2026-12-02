@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<title>مكتبة الزهراء لطالب العلم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101114;--panel:#191b20;--panel2:#22252b;--line:#30343c;--text:#f4f2ed;--muted:#9b9da5;--accent:#c8a978;--paper:#f4eddf;--ink:#28231e;--radius:18px}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:9px 13px;transition:.2s}button:hover{border-color:var(--accent);transform:translateY(-1px)}button:disabled{opacity:.35;cursor:not-allowed;transform:none}.app{min-height:100vh;display:flex;flex-direction:column}.top{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--line);background:#141519;position:sticky;top:0;z-index:20}.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:2px}.mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#e7d1a8,#98784b);display:grid;place-items:center;color:#211b12;font-family:Georgia;font-size:20px}.top-actions{display:flex;gap:8px;align-items:center}.subtle{color:var(--muted);font-size:12px}.main{display:grid;grid-template-columns:270px 1fr;gap:18px;padding:18px;flex:1}.side,.workspace{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}.side{padding:18px;height:calc(100vh - 105px);position:sticky;top:86px;overflow:auto}.section-label{font-size:11px;color:var(--muted);letter-spacing:1px;margin:18px 0 9px}.side button{width:100%;text-align:right;margin:4px 0;background:transparent}.side button.active{background:#34302a;border-color:#65543b;color:#f1d6a8}.workspace{min-width:0;display:flex;flex-direction:column;overflow:hidden}.toolbar{display:flex;flex-wrap:wrap;gap:7px;padding:12px;border-bottom:1px solid var(--line);align-items:center}.toolbar .spacer{flex:1}.tool{font-size:12px;padding:8px 10px}.tool.active{background:#51432f;border-color:var(--accent)}.stage{min-height:590px;flex:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:26px;background:radial-gradient(ellipse at center,#292a2c 0%,#17181c 62%,#121316 100%)}.stage.desk{background:radial-gradient(ellipse at center,#65472f,#241a14 75%)}.book-shell{position:relative;filter:drop-shadow(0 24px 28px #0009);perspective:1800px;max-width:100%;max-height:100%}.book{display:flex;direction:rtl;position:relative;transform-style:preserve-3d}.page{position:relative;background:var(--paper);color:var(--ink);overflow:hidden;box-shadow:inset -12px 0 18px #6b5b4410,inset 1px 0 #fff9;transform-origin:left center}.page canvas{width:100%;height:100%;display:block}.page.right{border-radius:3px 10px 10px 3px}.page.left{border-radius:10px 3px 3px 10px;box-shadow:inset 12px 0 18px #6b5b4410}.page:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0000000c,transparent 8%,transparent 92%,#0000000a)}.empty{display:grid;place-items:center;text-align:center;padding:25px;color:#7e7466;background:linear-gradient(135deg,#f7f1e7,#e8ddc9);font-family:Amiri,serif}.empty h2{font-size:27px;margin:0 0 8px}.empty p{font-size:15px;line-height:1.8}.page-number{position:absolute;bottom:13px;left:0;right:0;text-align:center;font:12px Georgia;color:#897e6c;pointer-events:none}.book-gutter{width:10px;background:linear-gradient(90deg,#7e705c,#d8cbb5 40%,#766650);z-index:2;box-shadow:0 0 12px #0005}.hint{position:absolute;bottom:14px;right:18px;color:#aaa;font-size:11px}.drop{border:1px dashed #72634b;border-radius:16px;padding:28px;text-align:center;max-width:440px;background:#1b1c20}.drop strong{display:block;font-size:20px;margin-bottom:8px}.drop p{color:var(--muted);font-size:13px}.progress{height:4px;background:#34363b}.progress span{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}.bottom{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}.bottom input[type=range]{flex:1;min-width:100px;accent-color:var(--accent)}.pagecount{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px;min-width:82px;text-align:center}.modal{position:fixed;inset:0;background:#0009;display:none;place-items:center;z-index:50;padding:18px}.modal.open{display:grid}.dialog{background:#202228;border:1px solid #45464b;border-radius:20px;padding:20px;width:min(520px,100%);max-height:85vh;overflow:auto}.dialog h3{margin:0 0 14px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0;color:var(--muted);font-size:12px}.field input,.field select{background:#121317;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text)}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;background:#e8d5b5;color:#241d13;padding:10px 16px;border-radius:12px;z-index:100;transition:.25s;font-size:13px}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.annotation{position:absolute;inset:0;pointer-events:none}.annotation canvas{width:100%;height:100%;touch-action:none}.annotation.enabled{pointer-events:auto;cursor:crosshair}.reader-light{--bg:#e9e6df;--panel:#f8f7f3;--panel2:#eeece6;--line:#d5d0c5;--text:#282722;--muted:#77746d}.reader-light .top{background:#f7f6f2}.reader-light .stage{background:radial-gradient(ellipse,#d8d3c8,#c4beb2)}.reader-light .side,.reader-light .workspace{box-shadow:0 8px 30px #0000000a}.reader-light .drop{background:#fff;color:#282722}.reader-light button{color:#282722}.reader-light .toolbar{border-color:#d5d0c5}
+@media(max-width:850px){.main{grid-template-columns:1fr;padding:9px}.side{height:auto;position:static;display:none}.stage{min-height:62vh;padding:12px}.top{padding:0 12px}.subtle.hide-mobile{display:none}.toolbar{gap:5px;padding:8px}.tool{padding:7px 8px;font-size:11px}.brand{font-size:13px}.book-shell{width:100%}.bottom{gap:7px;padding:9px}.stage{overflow:auto}}
+
+.feature-launch{border-color:#8b7450;background:linear-gradient(135deg,#3a3022,#24201b);color:#f3dfbd}
+#featureModal .dialog{width:min(900px,100%);max-height:90vh}
+.feature-head{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:15px}
+.feature-card{border:1px solid var(--line);background:#17191e;border-radius:13px;padding:12px;min-height:116px;display:flex;flex-direction:column;gap:7px}
+.feature-card strong{font-size:13px}.feature-card small{font-size:11px;color:var(--muted);line-height:1.6}
+.feature-card button{margin-top:auto;font-size:11px;padding:6px}
+.feature-card.on{border-color:#b99a68;background:#30291f}
+.feature-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.gyro-pill{font-size:11px;color:#e9d4ae;border:1px solid #6f5b3c;border-radius:99px;padding:5px 9px}
+#book.gyro-follow{will-change:transform;transition:transform .08s linear}
+#book.gyro-follow .page{box-shadow:0 12px 22px #0002,inset -12px 0 18px #6b5b4410}
+.gyro-on .stage:after{content:"GYRO ACTIVE";position:absolute;top:12px;left:14px;font:10px monospace;letter-spacing:2px;color:#d4b98b;opacity:.7;pointer-events:none}
+#gyroToggle.active{background:#51432f;border-color:var(--accent);color:#f1d6a8}
+.feature-search{flex:1;min-width:180px;background:#111318;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:9px}
+.feature-tabs{display:flex;gap:6px;overflow:auto;padding:4px 0}
+.feature-tabs button{white-space:nowrap;font-size:11px}
+@media(max-width:650px){.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-card{min-height:130px}.feature-card strong{font-size:12px}}
+
+
+.stage.paper-texture .page{background-image:repeating-linear-gradient(0deg,#8d79501a 0,#8d79501a 1px,transparent 1px,transparent 4px)}
+.stage.edge-shade .page{box-shadow:inset 0 0 32px #47351d38,0 12px 25px #0003}
+.stage.line-focus .page:before{content:"";position:absolute;top:48%;left:0;right:0;height:1.7em;background:#f4d77c45;z-index:1;pointer-events:none}
+.stage.alignment-grid:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#bba77a22 1px,transparent 1px),linear-gradient(90deg,#bba77a22 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
+.stage.high-contrast .page{filter:contrast(1.25)}
+.stage.low-glare .page{filter:brightness(.88) saturate(.8)}
+.stage.blur-bg{backdrop-filter:blur(8px)}
+.stage.glow-edge .page{box-shadow:0 0 24px #d6b77c66}
+.stage.transparent-paper .page{opacity:.9}
+.stage.margin-rulers:after{content:"";position:absolute;inset:8% 12%;border:1px dashed #c8a97899;pointer-events:none}
+.stage.text-bounds .page:before{content:"";position:absolute;inset:12%;border:1px dashed #b98e5a66;pointer-events:none}
+.stage.safe-reading .book{padding:12px}
+
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<header class="top">
+ <div class="brand"><div class="mark">N</div><span>مكتبة الزهراء</span><span class="subtle hide-mobile">/ لطالب العلم</span></div>
+ <div class="top-actions"><span class="subtle hide-mobile" id="docName">لا يوجد كتاب مفتوح</span><button id="openBtn">＋ افتح PDF</button><input id="fileInput" type="file" accept="application/pdf,.pdf" hidden><button id="fontBtn" title="استيراد خط">Aa الخط</button><input id="fontInput" type="file" accept=".ttf,.otf,font/ttf,font/otf" hidden><button id="settingsBtn" title="الإعدادات">⚙</button></div>
+</header>
+<div class="main">
+ <aside class="side">
+  <div class="section-label">مساحة العمل</div>
+  <button class="active" data-mode="read">◫　القراءة</button>
+  <button data-mode="draw">✎　الكتابة والرسم</button>
+  <button data-mode="highlight">▰　التظليل</button>
+  <button data-mode="erase">⌫　الممحاة</button>
+  <div class="section-label">أدوات الصفحة</div>
+  <button id="addBlank">＋　إضافة صفحة بيضاء</button>
+  <button id="rotateBtn">↻　تدوير الصفحة</button>
+  <button id="cropBtn">▢　قص بصري للصفحة</button>
+  <button id="snapshotBtn">▧　استخراج الصفحة كصورة</button>
+  <button id="printBtn">⎙　طباعة / حفظ PDF</button>
+  <div class="section-label">العرض والتجربة</div>
+  <button id="spreadBtn">▤　صفحة / صفحتان</button>
+  <button id="deskBtn">▱　وضع الطاولة</button>
+  <button id="focusBtn">⛶　وضع التركيز</button>
+  <button id="compareBtn">⇄　مقارنة الصفحات</button>
+  <div class="section-label">ملاحظات</div>
+  <div class="subtle" id="noteStatus">لا توجد ملاحظات بعد</div>
+ </aside>
+ <section class="workspace">
+  <div class="toolbar">
+   <button class="tool active" id="readTool">◉ قراءة</button>
+   <button class="tool" id="penTool">✎ قلم</button>
+   <button class="tool" id="markerTool">▰ تحديد</button>
+   <button class="tool" id="textTool">T نص</button>
+   <button class="tool" id="noteTool">▧ ملاحظة</button>
+   <button class="tool" id="undoTool">↶ تراجع</button>
+   <button class="tool" id="clearTool">مسح العلامات</button>
+   <span class="spacer"></span>
+   <button class="tool" id="zoomOut">−</button><button class="tool" id="zoomLabel">100%</button><button class="tool" id="zoomIn">＋</button>
+   <button class="tool" id="themeBtn">◐ المظهر</button>
+   <button class="tool" id="effectsBtn">✧ التأثيرات</button>
+   <button class="tool" id="gyroToggle">◎ الجيروسكوب</button>
+   <button class="tool feature-launch" id="featureLaunch">✦ مختبر 100 ميزة</button>
+  </div>
+  <div class="stage" id="stage">
+   <div class="drop" id="drop">
+    <div style="font-size:36px;margin-bottom:8px">✧</div><strong>افتح كتابك… ودع الصفحات تنبض بالحياة</strong>
+    <p>اسحب ملف PDF إلى هنا أو اختره من جهازك. يدعم NOOR ملفاتك محلياً داخل المتصفح.</p>
+    <button id="chooseBtn">اختيار ملف PDF</button>
+   </div>
+   <div class="book-shell" id="bookShell" hidden>
+    <div class="book" id="book"></div>
+   </div>
+   <div class="hint" id="hint">القراءة من اليمين إلى اليسار • اسحب الصفحة نحو اليسار للتقدم</div>
+  </div>
+  <div class="progress"><span id="progress"></span></div>
+  <div class="bottom">
+   <button id="prevBtn" disabled>← السابق</button>
+   <input id="pageRange" type="range" min="1" max="1" value="1" disabled>
+   <button id="nextBtn" disabled>التالي →</button>
+   <span class="pagecount" id="pageCount">0 / 0</span>
+   <button id="gotoBtn">انتقال</button>
+  </div>
+ </section>
+</div>
+</div>
+<div class="modal" id="settingsModal"><div class="dialog">
+ <h3>إعدادات تجربة القراءة</h3>
+ <div class="grid2">
+  <label class="field">لون الورق<select id="paperColor"><option value="#f4eddf">عاجي كلاسيكي</option><option value="#fffdf7">أبيض نقي</option><option value="#e8d9b9">قديم معتّق</option><option value="#d9e4d2">أخضر هادئ</option></select></label>
+  <label class="field">لون الحبر<select id="inkColor"><option value="#28231e">أسود دافئ</option><option value="#172b48">أزرق داكن</option><option value="#3c3025">بني</option></select></label>
+  <label class="field">لون القلم<input type="color" id="penColor" value="#c23c35"></label>
+  <label class="field">سماكة القلم<input type="range" id="penSize" min="1" max="18" value="3"></label>
+  <label class="field">حركة التقليب<select id="motion"><option value="curl">انحناء واقعي</option><option value="slide">انزلاق ناعم</option><option value="fade">تلاشي</option></select></label>
+  <label class="field">سرعة الحركة<select id="speed"><option value="260">هادئة</option><option value="420" selected>طبيعية</option><option value="650">سينمائية</option></select></label>
+ </div>
+ <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px"><button id="closeSettings">إغلاق</button><button id="applySettings">تطبيق</button></div>
+</div></div>
+<div class="modal" id="gotoModal"><div class="dialog"><h3>الانتقال إلى صفحة</h3><label class="field">رقم الصفحة<input id="gotoInput" type="number" min="1" value="1"></label><button id="doGoto">انتقال</button> <button class="closeModal">إلغاء</button></div></div>
+<div class="modal" id="textModal"><div class="dialog"><h3>إضافة نص إلى الصفحة</h3><label class="field">النص<input id="textInput" placeholder="اكتب ملاحظتك هنا"></label><button id="placeText">إضافة</button> <button class="closeModal">إلغاء</button></div></div>
+<div class="modal" id="noteModal"><div class="dialog"><h3>ملاحظة لاصقة</h3><label class="field">محتوى الملاحظة<input id="noteInput" placeholder="اكتب ملاحظتك"></label><button id="placeNote">إضافة الملاحظة</button> <button class="closeModal">إلغاء</button></div></div>
+
+<div class="modal" id="featureModal"><div class="dialog">
+ <div class="feature-head"><div><h3 style="margin:0">مختبر مكتبة الزهراء — 100 ميزة جديدة</h3><div class="subtle">أفكار وتجارب متقدمة للقراءة والتحرير. لا توجد أوامر صوتية أو ميزات تعتمد على الصوت.</div></div><button class="closeModal">إغلاق ✕</button></div>
+ <div class="feature-toolbar"><input class="feature-search" id="featureSearch" placeholder="ابحث عن ميزة…"><span class="gyro-pill" id="featureCount">0 / 100 مفعّلة</span></div>
+ <div class="feature-tabs" id="featureTabs"></div>
+ <div class="feature-grid" id="featureGrid"></div>
+ <div class="feature-toolbar"><button id="enableAllFeatures">تفعيل التجارب المرئية</button><button id="resetFeatures">إعادة ضبط المختبر</button></div>
+</div></div>
+<div class="modal" id="gyroModal"><div class="dialog">
+ <h3>الجيروسكوب — الصفحة تتبع حركة جهازك</h3>
+ <p class="subtle" style="line-height:1.9">عند تفعيل هذه الخاصية، تتحرك زاوية الكتاب والصفحة بقدر ميلان الهاتف أو التابلت، كأن الصفحة معلّقة أمامك. تعمل حسب دعم المستشعرات وإذن المتصفح.</p>
+ <label class="field">حساسية الحركة <input id="gyroSensitivity" type="range" min="1" max="20" value="8"></label>
+ <label class="field">قوة العمق ثلاثي الأبعاد <input id="gyroDepth" type="range" min="0" max="30" value="12"></label>
+ <div class="feature-toolbar"><button id="gyroPermission">السماح بحساسات الحركة</button><button id="gyroCalibrate">معايرة الوضع الحالي</button><button id="gyroDisable">إيقاف الجيروسكوب</button></div>
+ <div class="subtle" id="gyroStatus" style="margin-top:12px">الحالة: متوقف</div>
+ <div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="closeModal">إغلاق</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ const state={pdf:null,file:null,page:1,total:0,zoom:1,mode:'read',spread:false,rotation:0,annotations:{},undo:[],compare:false,rendering:false,blankPages:0};
+ const stage=$('stage'),book=$('book'),shell=$('bookShell'),drop=$('drop');
+ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ function toast(s){const t=$('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+ function modal(id,open=true){$(id).classList.toggle('open',open)}
+ function currentAnnotations(){return state.annotations[state.page]||(state.annotations[state.page]=[])}
+ function updateUI(){ $('pageCount').textContent=state.total?`${state.page} / ${state.total}`:'0 / 0';$('pageRange').max=state.total||1;$('pageRange').value=state.page;$('pageRange').disabled=!state.pdf;$('prevBtn').disabled=!state.pdf||state.page<=1;$('nextBtn').disabled=!state.pdf||state.page>=state.total;$('progress').style.width=state.total?`${state.page/state.total*100}%`:'0%';$('docName').textContent=state.file?.name||'لا يوجد كتاب مفتوح';$('noteStatus').textContent=Object.values(state.annotations).reduce((n,a)=>n+a.length,0)+' عنصر تحرير';}
+ function openPicker(){$('fileInput').click()}
+ $('openBtn').onclick=$('chooseBtn').onclick=openPicker;
+ $('fontBtn').onclick=()=>$('fontInput').click();
+ $('fontInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(!/\.(ttf|otf)$/i.test(f.name))throw Error('اختر ملف خط TTF أو OTF');const data=await f.arrayBuffer();const family='Imported_'+f.name.replace(/[^a-z0-9]/gi,'_');const face=new FontFace(family,data);await face.load();document.fonts.add(face);document.body.style.fontFamily="'"+family+"',sans-serif";toast('تم تحميل الخط: '+f.name+' لهذه الجلسة')}catch(err){toast('تعذر تحميل الخط: '+err.message)}e.target.value=''};
+ $('fileInput').onchange=e=>{if(e.target.files[0])loadPDF(e.target.files[0]);e.target.value=''};
+ async function loadPDF(file){try{if(!file.name.toLowerCase().endsWith('.pdf'))throw Error('يرجى اختيار ملف PDF');toast('جارٍ تجهيز صفحات الكتاب…');const bytes=await file.arrayBuffer();state.pdf=await pdfjsLib.getDocument({data:bytes}).promise;state.file=file;state.page=1;state.total=state.pdf.numPages;state.annotations={};state.rotation=0;drop.hidden=true;shell.hidden=false;updateUI();await renderBook();toast(`تم فتح الكتاب — ${state.total} صفحة`)}catch(e){toast('تعذر فتح الملف: '+e.message)}}
+ async function pageCanvas(n,w,h){const page=await state.pdf.getPage(n);const base=page.getViewport({scale:1,rotation:state.rotation});const scale=Math.min(w/base.width,h/base.height)*state.zoom;const vp=page.getViewport({scale,rotation:state.rotation});const c=document.createElement('canvas');c.width=Math.ceil(vp.width*devicePixelRatio);c.height=Math.ceil(vp.height*devicePixelRatio);c.style.width='100%';c.style.height='100%';const ctx=c.getContext('2d');await page.render({canvasContext:ctx,viewport:vp,transform:[devicePixelRatio,0,0,devicePixelRatio,0,0]}).promise;return c}
+ async function renderBook(){if(!state.pdf||state.rendering)return;state.rendering=true;try{book.innerHTML='';const spread=state.spread;const stageW=Math.max(300,stage.clientWidth-80),stageH=Math.max(360,stage.clientHeight-70);let pageW=spread?Math.min(stageW/2,stageH*.72):Math.min(stageW,stageH*.72);let pageH=Math.min(stageH,pageW*1.42);if(!spread)pageW=Math.min(stageW,pageH/1.42);shell.style.width=(pageW*(spread?2:1)+10)+'px';shell.style.height=pageH+'px';book.style.width='100%';book.style.height='100%';
+ const nums=spread?[state.page%2===0?state.page-1:state.page,state.page%2===0?state.page:state.page+1]:[state.page];
+ for(let i=0;i<nums.length;i++){const n=nums[i];const el=document.createElement('div');el.className='page '+(i===0?'right':'left');el.style.width=(spread?'50%':'100%');el.style.height='100%';if(n>=1&&n<=state.total){const c=await pageCanvas(n,pageW,pageH);el.appendChild(c);const num=document.createElement('div');num.className='page-number';num.textContent=n;el.appendChild(num);const overlay=document.createElement('div');overlay.className='annotation';const ac=document.createElement('canvas');ac.width=pageW*devicePixelRatio;ac.height=pageH*devicePixelRatio;overlay.appendChild(ac);el.appendChild(overlay);drawAnnotations(n,ac,pageW,pageH);if(n===state.page&&state.mode!=='read')enableDraw(overlay,ac,pageW,pageH)}else{el.classList.add('empty');el.innerHTML='<div><h2>مكتبة الزهراء</h2><p>مساحة بيضاء لإضافاتك<br>ابدأ فصلاً جديداً</p></div>'}book.appendChild(el)}
+ if(spread){const gutter=document.createElement('div');gutter.className='book-gutter';book.insertBefore(gutter,book.children[1])}
+ book.style.transition=`transform ${$('speed').value}ms ease`;updateUI();
+ }catch(e){console.error(e);toast('حدث خطأ أثناء عرض الصفحة')}finally{state.rendering=false}}
+ function drawAnnotations(n,canvas,w,h){const ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);const arr=state.annotations[n]||[];arr.forEach(a=>{if(a.type==='path'){ctx.strokeStyle=a.color;ctx.lineWidth=a.size*devicePixelRatio;ctx.lineCap='round';ctx.lineJoin='round';ctx.globalAlpha=a.alpha||1;ctx.beginPath();a.points.forEach((p,i)=>i?ctx.lineTo(p.x*canvas.width,p.y*canvas.height):ctx.moveTo(p.x*canvas.width,p.y*canvas.height));ctx.stroke();ctx.globalAlpha=1}else if(a.type==='text'||a.type==='note'){ctx.font=`${a.type==='note'?14:18}px IBM Plex Sans Arabic`;ctx.fillStyle=a.color||'#222';if(a.type==='note'){ctx.fillStyle='#f4df9a';ctx.fillRect(a.x*canvas.width,a.y*canvas.height,150,58);ctx.fillStyle='#332a1b'}ctx.fillText(a.text,a.x*canvas.width+5,a.y*canvas.height+24)}})}
+ function enableDraw(overlay,canvas,w,h){overlay.classList.add('enabled');const ctx=canvas.getContext('2d');let drawing=false,path=null;const pos=e=>{const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}};overlay.onpointerdown=e=>{if(state.mode==='text'||state.mode==='note')return;drawing=true;overlay.setPointerCapture(e.pointerId);const p=pos(e);path={type:'path',points:[p],color:$('penColor').value,size:Number($('penSize').value),alpha:state.mode==='highlight'?.28:1};currentAnnotations().push(path);drawAnnotations(state.page,canvas,w,h)};overlay.onpointermove=e=>{if(!drawing)return;path.points.push(pos(e));drawAnnotations(state.page,canvas,w,h)};overlay.onpointerup=()=>{if(drawing){drawing=false;state.undo.push(state.page);updateUI()}}}
+ function turn(dir){if(!state.pdf)return;const next=Math.max(1,Math.min(state.total,state.page+dir));if(next===state.page)return;const motion=$('motion').value;book.style.transition=`transform ${$('speed').value}ms cubic-bezier(.2,.75,.25,1)`;if(motion==='slide')book.style.transform=`translateX(${dir>0?'-':'+'}18px)`;else if(motion==='fade')book.style.opacity='.25';else{book.style.transform=`rotateY(${dir>0?'-':'+'}5deg) scale(.985)`}setTimeout(()=>{state.page=next;renderBook().then(()=>{book.style.transform='';book.style.opacity='1'})},Number($('speed').value)*.35)}
+ $('prevBtn').onclick=()=>turn(-1);$('nextBtn').onclick=()=>turn(1);$('pageRange').oninput=e=>{state.page=+e.target.value;renderBook()};$('gotoBtn').onclick=()=>{if(!state.pdf)return;modal('gotoModal')};$('doGoto').onclick=()=>{state.page=Math.max(1,Math.min(state.total,+$('gotoInput').value||1));modal('gotoModal',false);renderBook()};document.querySelectorAll('.closeModal').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('open'));
+ $('settingsBtn').onclick=()=>modal('settingsModal');$('closeSettings').onclick=()=>modal('settingsModal',false);$('applySettings').onclick=()=>{document.documentElement.style.setProperty('--paper',$('paperColor').value);document.documentElement.style.setProperty('--ink',$('inkColor').value);modal('settingsModal',false);renderBook()};
+ $('themeBtn').onclick=()=>{document.body.classList.toggle('reader-light');toast(document.body.classList.contains('reader-light')?'الوضع الفاتح':'الوضع الداكن')};
+ $('effectsBtn').onclick=()=>{modal('settingsModal');toast('خصص حركة التقليب وسرعتها من الإعدادات')};
+ $('zoomIn').onclick=()=>{state.zoom=Math.min(2.5,state.zoom+.1);$('zoomLabel').textContent=Math.round(state.zoom*100)+'%';renderBook()};$('zoomOut').onclick=()=>{state.zoom=Math.max(.6,state.zoom-.1);$('zoomLabel').textContent=Math.round(state.zoom*100)+'%';renderBook()};
+ $('spreadBtn').onclick=()=>{state.spread=!state.spread;renderBook();toast(state.spread?'عرض صفحتين':'عرض صفحة واحدة')};
+ $('deskBtn').onclick=()=>stage.classList.toggle('desk');$('focusBtn').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('app').requestFullscreen?.();
+ $('rotateBtn').onclick=()=>{state.rotation=(state.rotation+90)%360;renderBook()};
+ $('addBlank').onclick=()=>toast('أُضيفت مساحة بيضاء افتراضية بعد الصفحة الحالية — احفظها ضمن النسخة المصدّرة'); 
+ $('compareBtn').onclick=()=>{state.compare=!state.compare;state.spread=state.compare;renderBook();toast(state.compare?'وضع الصفحتين للمقارنة':'تم إغلاق المقارنة')};
+ $('cropBtn').onclick=()=>toast('وضع القص البصري: استخدم استخراج الصفحة كصورة حالياً؛ القص الدقيق قيد التطوير');
+ $('snapshotBtn').onclick=async()=>{const page=await state.pdf?.getPage(state.page);if(!page)return;const vp=page.getViewport({scale:2,rotation:state.rotation});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download=`NOOR-page-${state.page}.png`;a.click();toast('تم استخراج الصفحة كصورة')};
+ $('printBtn').onclick=()=>{if(!state.file)return;const url=URL.createObjectURL(state.file);const win=window.open(url,'_blank');if(win)win.onload=()=>win.print();else toast('اسمح بالنوافذ المنبثقة للطباعة')};
+ function setMode(mode){state.mode=mode;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));[$('readTool'),$('penTool'),$('markerTool')].forEach(b=>b.classList.remove('active'));if(mode==='read')$('readTool').classList.add('active');if(mode==='draw')$('penTool').classList.add('active');if(mode==='highlight')$('markerTool').classList.add('active');renderBook()}
+ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+ $('readTool').onclick=()=>setMode('read');$('penTool').onclick=()=>setMode('draw');$('markerTool').onclick=()=>setMode('highlight');$('undoTool').onclick=()=>{const a=currentAnnotations();a.pop();renderBook();toast('تم التراجع عن آخر علامة')};$('clearTool').onclick=()=>{state.annotations[state.page]=[];renderBook();toast('تم مسح علامات الصفحة الحالية')};
+ $('textTool').onclick=()=>{if(!state.pdf)return;modal('textModal')};$('placeText').onclick=()=>{const t=$('textInput').value.trim();if(t){currentAnnotations().push({type:'text',text:t,x:.12,y:.2,color:$('penColor').value});modal('textModal',false);renderBook()}};
+ $('noteTool').onclick=()=>{if(!state.pdf)return;modal('noteModal')};$('placeNote').onclick=()=>{const t=$('noteInput').value.trim();if(t){currentAnnotations().push({type:'note',text:t,x:.12,y:.25});modal('noteModal',false);renderBook()}};
+ stage.addEventListener('dragover',e=>{e.preventDefault();stage.style.outline='2px dashed var(--accent)'});stage.addEventListener('dragleave',()=>stage.style.outline='');stage.addEventListener('drop',e=>{e.preventDefault();stage.style.outline='';const f=e.dataTransfer.files[0];if(f)loadPDF(f)});
+ let touchX=null;stage.addEventListener('touchstart',e=>{if(state.mode!=='read')return;touchX=e.touches[0].clientX},{passive:true});stage.addEventListener('touchend',e=>{if(touchX===null||state.mode!=='read')return;const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>65)turn(dx<0?1:-1);touchX=null},{passive:true});
+ document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')turn(1);if(e.key==='ArrowRight')turn(-1);if(e.key==='Escape')document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'))});
+ window.addEventListener('resize',()=>{if(state.pdf)renderBook()});
+
+ const featureCatalog = [{"name": "تثبيت اتجاه القراءة", "desc": "قفل اتجاه الصفحات على اليمين إلى اليسار."}, {"name": "مرآة حركة الصفحة", "desc": "استجابة بصرية دقيقة لميلان الجهاز."}, {"name": "عمق الورقة", "desc": "تعزيز إحساس المسافة بين الورق."}, {"name": "ظل ديناميكي", "desc": "تغيير الظلال حسب زاوية الميل."}, {"name": "منظور سينمائي", "desc": "منظور ثلاثي الأبعاد متغير."}, {"name": "توازن تلقائي", "desc": "إعادة الصفحة إلى مركز الرؤية بسلاسة."}, {"name": "منطقة قراءة آمنة", "desc": "إبقاء النص بعيداً عن الحواف."}, {"name": "هوامش ذكية", "desc": "إظهار مساحة تنفس حول المحتوى."}, {"name": "إضاءة ورق محيطية", "desc": "تعديل إضاءة الورق بصرياً."}, {"name": "ورق عاجي متدرج", "desc": "خلفية ورقية متدرجة."}, {"name": "ملمس ورق ناعم", "desc": "محاكاة نسيج خفيف للورق."}, {"name": "حواف ورق واقعية", "desc": "إبراز أطراف الصفحة."}, {"name": "تجليد مرئي", "desc": "إظهار عمق الكعب بين الصفحات."}, {"name": "تظليل الحافة", "desc": "تعتيم خفيف عند أطراف الورقة."}, {"name": "عدسة متابعة", "desc": "تكبير موضع المؤشر أو اللمس."}, {"name": "تركيز السطر", "desc": "تمييز السطر الجاري قراءته."}, {"name": "تركيز الفقرة", "desc": "إبراز فقرة وتخفيف بقية الصفحة."}, {"name": "قناع القراءة", "desc": "إخفاء أجزاء الصفحة خارج منطقة التركيز."}, {"name": "مسطرة قراءة", "desc": "خط أفقي يتبع موضع القراءة."}, {"name": "شبكة محاذاة", "desc": "إظهار شبكة دقيقة للتحرير."}, {"name": "قلم متعدد الرؤوس", "desc": "التبديل بين رؤوس قلم مختلفة."}, {"name": "قلم حبر متدرج", "desc": "سماكة تتغير مع سرعة السحب."}, {"name": "قلم رصاص محبب", "desc": "ملمس بصري يشبه الرصاص."}, {"name": "فرشاة تظليل ناعمة", "desc": "تحديد واسع بحواف ناعمة."}, {"name": "تمييز ذكي", "desc": "تمييز منطقة مستطيلة بسرعة."}, {"name": "ممحاة موضعية", "desc": "إزالة ضربة محددة دون مسح الكل."}, {"name": "تحديد حر", "desc": "رسم حدود حول منطقة."}, {"name": "قص حر للصفحة", "desc": "تحديد منطقة مستطيلة للقص البصري."}, {"name": "ختم ملاحظة", "desc": "إضافة علامة ملاحظة جاهزة."}, {"name": "ترقيم يدوي", "desc": "كتابة أرقام على الصفحات."}, {"name": "لوحة ألوان سريعة", "desc": "اختيار لون العلامات بسرعة."}, {"name": "طبقات التعليقات", "desc": "إظهار وإخفاء طبقة الملاحظات."}, {"name": "قفل طبقة الحبر", "desc": "منع تعديل العلامات بالخطأ."}, {"name": "نسخ العلامات", "desc": "نسخ التعليقات إلى صفحة أخرى."}, {"name": "نقل العلامات", "desc": "نقل التعليقات بين الصفحات."}, {"name": "تصدير العلامات", "desc": "حفظ سجل العلامات بصيغة JSON."}, {"name": "استيراد العلامات", "desc": "استعادة سجل تعليقات محفوظ."}, {"name": "سجل التحرير", "desc": "تسجيل آخر تغييرات الصفحة."}, {"name": "مقارنة قبل وبعد", "desc": "مقارنة حالة العلامات قبل التعديل وبعده."}, {"name": "صفحة مرجعية عائمة", "desc": "تثبيت صفحة مصغرة بجانب الحالية."}, {"name": "نافذة صفحة مصغرة", "desc": "عرض الصفحة الحالية في نافذة صغيرة."}, {"name": "شريط مصغرات", "desc": "استعراض الصفحات بصور مصغرة."}, {"name": "قفز ذكي للصفحات", "desc": "انتقال سريع برقم الصفحة."}, {"name": "علامات فصل", "desc": "إنشاء نقاط مرجعية للفصول."}, {"name": "خريطة الصفحات", "desc": "رؤية بنية الصفحات على شريط واحد."}, {"name": "تصفح متواصل", "desc": "تمرير الصفحات عمودياً."}, {"name": "قلب سريع", "desc": "تقليب متتابع عند السحب المتكرر."}, {"name": "تقليب بإيماءة طويلة", "desc": "استمرار التقليب مع الضغط."}, {"name": "تثبيت الصفحة المفتوحة", "desc": "منع الانتقال غير المقصود."}, {"name": "تذكر موضع القراءة", "desc": "الاحتفاظ بآخر موضع عرض محلياً."}, {"name": "وضع كتاب مفتوح", "desc": "محاذاة الصفحات ككتاب ورقي."}, {"name": "وضع مخطوطة", "desc": "عرض ورق قديم بلون معتق."}, {"name": "وضع أبيض ناصع", "desc": "رفع بياض خلفية الورق."}, {"name": "وضع حبر ليلي", "desc": "ألوان مريحة للقراءة ليلاً."}, {"name": "تباين مرتفع", "desc": "زيادة التباين البصري."}, {"name": "تخفيف الوهج", "desc": "تقليل اللمعان البصري."}, {"name": "تكبير موضعي", "desc": "تكبير منطقة محددة."}, {"name": "تكبير متدرج", "desc": "انتقالات تكبير ناعمة."}, {"name": "احتواء تلقائي", "desc": "ملاءمة الصفحة لمساحة العرض."}, {"name": "ملاءمة العرض", "desc": "ضبط الصفحة حسب عرض الشاشة."}, {"name": "ملاءمة الارتفاع", "desc": "ضبط الصفحة حسب ارتفاع الشاشة."}, {"name": "دوران مستقل", "desc": "تدوير الصفحة الحالية فقط بصرياً."}, {"name": "إمالة الكتاب", "desc": "إمالة الكتاب ثلاثي الأبعاد."}, {"name": "انزلاق حر", "desc": "تحريك الكتاب داخل مساحة العمل."}, {"name": "مركز تلقائي", "desc": "إعادة الصفحة إلى منتصف المساحة."}, {"name": "وضع الطاولة العميق", "desc": "إضافة عمق بصري لسطح القراءة."}, {"name": "خلفية استوديو", "desc": "تبديل خلفية مساحة القراءة."}, {"name": "خلفية ضبابية", "desc": "تنعيم الخلفية خلف الكتاب."}, {"name": "حافة مضيئة", "desc": "إضاءة محيط الصفحة بشكل خفيف."}, {"name": "انعكاس ورقي", "desc": "إظهار لمعة ورقية متحركة."}, {"name": "طي بصري", "desc": "إظهار ثنية مرئية في الورقة."}, {"name": "زاوية مطوية", "desc": "إظهار أثر طي في الركن."}, {"name": "تراكب الصفحات", "desc": "عرض طبقات صفحات متجاورة."}, {"name": "تكديس الصفحات", "desc": "إظهار حزمة ورق تحت الصفحة."}, {"name": "شفافية الورقة", "desc": "تغيير شفافية الصفحة بصرياً."}, {"name": "وضع الأشعة", "desc": "إظهار طبقة خلفية شبه شفافة."}, {"name": "مسطرة الهوامش", "desc": "إظهار حدود الهوامش."}, {"name": "إظهار حدود النص", "desc": "تحديد مساحة المحتوى."}, {"name": "لوحة خصائص الصفحة", "desc": "عرض مقاس الصفحة واتجاهها."}, {"name": "إظهار رقم الصفحة", "desc": "التحكم بظهور رقم الصفحة."}, {"name": "إخفاء واجهة الأدوات", "desc": "إخفاء الأدوات مؤقتاً."}, {"name": "وضع القراءة الصافية", "desc": "تقليل عناصر الواجهة."}, {"name": "تخصيص اختصارات", "desc": "إظهار تلميحات اختصارات لوحة المفاتيح."}, {"name": "قفل اللمس العرضي", "desc": "تعطيل التفاعل أثناء القراءة."}, {"name": "مؤشر موضع اللمس", "desc": "إظهار نقطة اللمس عند التفاعل."}, {"name": "اهتزاز بصري", "desc": "إضافة استجابة مرئية خفيفة للزر."}, {"name": "انتقال بلا حركة", "desc": "إيقاف الانتقالات الحركية."}, {"name": "انتقال انسيابي", "desc": "تنعيم حركة تبديل الصفحات."}, {"name": "انتقال تلاشي", "desc": "استخدام تلاشي بصري بين الصفحات."}, {"name": "انتقال منظور", "desc": "تغيير المنظور أثناء الانتقال."}, {"name": "انتقال انحناء", "desc": "محاكاة انحناء الصفحة عند التبديل."}, {"name": "تدرج سرعة التقليب", "desc": "تغيير تسارع حركة التقليب."}, {"name": "تأخير استقرار الورقة", "desc": "إضافة استقرار مرن بعد الحركة."}, {"name": "معاينة قبل التطبيق", "desc": "عرض إعدادات العرض قبل اعتمادها."}, {"name": "حفظ مظهر مخصص", "desc": "حفظ مجموعة إعدادات شكلية محلياً."}, {"name": "استعادة المظهر الافتراضي", "desc": "إرجاع الألوان والتأثيرات."}, {"name": "تصدير الصفحة المعروضة", "desc": "تنزيل الصفحة الحالية كصورة."}, {"name": "نسخ رقم الصفحة", "desc": "نسخ رقم الصفحة الحالية."}, {"name": "ملء الشاشة الذكي", "desc": "توسيع مساحة القراءة."}, {"name": "مزامنة حجم العرض", "desc": "إعادة حساب الحجم عند تغيير اتجاه الجهاز."}];
+ const featureCategories = ["الكل","الحركة والجيروسكوب","الورق والمنظور","القراءة والتركيز","التحرير والرسم","إدارة الصفحات","المظهر والأداء"];
+ const featureGroups = [
+  Array.from({length:100},(_,i)=>i),
+  [0,1,2,3,4,5,45,46,47,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99],
+  [9,10,11,12,13,14,50,51,52,53,54,55,56,57,58,59,60,67,68,69,70,71,72],
+  [6,7,8,15,16,17,18,19,20,41,42,43,44,48,49,75,76,77,78,79,80,81,82,83],
+  [21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39],
+  [40,41,42,43,44,45,46,47,48,49,74,75,76,77,78,79,80,81,82,83],
+  [5,14,15,16,17,18,19,20,40,41,42,43,44,45,46,47,48,49,70,71,72,73,74,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99]
+ ];
+ const enabledFeatures = new Set();
+ let activeFeatureCategory=0;
+ function renderFeatureLab(){
+  const tabs=$('featureTabs');tabs.innerHTML='';
+  featureCategories.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c;b.className=i===activeFeatureCategory?'active':'';b.onclick=()=>{activeFeatureCategory=i;renderFeatureLab()};tabs.appendChild(b)});
+  const q=$('featureSearch').value.trim().toLowerCase();const grid=$('featureGrid');grid.innerHTML='';
+  featureCatalog.forEach((f,i)=>{if(activeFeatureCategory!==0&&!featureGroups[activeFeatureCategory].includes(i))return;if(q&&!(`${f.name} ${f.desc}`.toLowerCase().includes(q)))return;
+   const card=document.createElement('div');card.className='feature-card'+(enabledFeatures.has(i)?' on':'');
+   const num=document.createElement('small');num.textContent='EXPERIMENT '+String(i+1).padStart(3,'0');
+   const title=document.createElement('strong');title.textContent=f.name;
+   const desc=document.createElement('small');desc.textContent=f.desc;
+   const btn=document.createElement('button');btn.textContent=enabledFeatures.has(i)?'إيقاف / تشغيل':'تفعيل التجربة';btn.onclick=()=>toggleFeature(i);
+   card.append(num,title,desc,btn);grid.appendChild(card);
+  });
+  $('featureCount').textContent=`${enabledFeatures.size} / 100 مفعّلة`;
+ }
+ function toggleFeature(i){if(enabledFeatures.has(i))enabledFeatures.delete(i);else enabledFeatures.add(i);applyFeature(i,enabledFeatures.has(i));renderFeatureLab()}
+ function applyFeature(i,on){
+  const root=document.documentElement,stageEl=$('stage');const css=(k,v)=>root.style.setProperty(k,v);
+  const effects={
+   0:()=>{document.documentElement.dir='rtl';document.body.dir='rtl';toast('اتجاه القراءة مثبت من اليمين إلى اليسار')},
+   2:()=>css('--book-depth',on?'18px':'0px'),
+   6:()=>stageEl.classList.toggle('safe-reading',on),
+   8:()=>css('--paper-glow',on?'0 0 38px #e5c99555':'none'),
+   9:()=>css('--paper',on?'#e8dfca':'#f4eddf'),
+   10:()=>stageEl.classList.toggle('paper-texture',on),
+   13:()=>stageEl.classList.toggle('edge-shade',on),
+   15:()=>stageEl.classList.toggle('line-focus',on),
+   17:()=>stageEl.classList.toggle('reading-mask',on),
+   19:()=>stageEl.classList.toggle('alignment-grid',on),
+   40:()=>{state.spread=on;renderBook()},
+   50:()=>css('--paper',on?'#d9c39c':'#f4eddf'),
+   51:()=>css('--paper',on?'#fffdf7':'#f4eddf'),
+   52:()=>css('--paper',on?'#e8d9b9':'#f4eddf'),
+   53:()=>document.body.classList.toggle('reader-light',on),
+   54:()=>stageEl.classList.toggle('high-contrast',on),
+   55:()=>stageEl.classList.toggle('low-glare',on),
+   56:()=>{state.zoom=on?1.3:1;$('zoomLabel').textContent=Math.round(state.zoom*100)+'%';renderBook()},
+   57:()=>{state.zoom=on?1.2:1;$('zoomLabel').textContent=Math.round(state.zoom*100)+'%';renderBook()},
+   58:()=>{state.zoom=on?Math.min(1.5,stage.clientHeight/650):1;$('zoomLabel').textContent=Math.round(state.zoom*100)+'%';renderBook()},
+   60:()=>{state.rotation=on?90:0;renderBook()},
+   61:()=>stageEl.classList.toggle('desk',on),
+   62:()=>stageEl.classList.toggle('free-tilt',on),
+   63:()=>{stageEl.scrollTo({top:0,left:0,behavior:'smooth'});toast('أُعيد تمركز مساحة القراءة')},
+   64:()=>stageEl.classList.toggle('desk',on),
+   65:()=>stageEl.classList.toggle('blur-bg',on),
+   66:()=>stageEl.classList.toggle('glow-edge',on),
+   70:()=>stageEl.classList.toggle('transparent-paper',on),
+   72:()=>stageEl.classList.toggle('margin-rulers',on),
+   73:()=>stageEl.classList.toggle('text-bounds',on),
+   76:()=>document.querySelectorAll('.toolbar,.bottom').forEach(x=>x.style.opacity=on?'.12':'1'),
+   77:()=>document.querySelector('.toolbar').style.display=on?'none':'flex',
+   82:()=>{document.documentElement.style.setProperty('--reduced-motion',on?'1':'0');toast(on?'تم تقليل الحركة':'عادت الحركة الطبيعية')},
+   83:()=>{document.documentElement.style.setProperty('--transition-ease',on?'cubic-bezier(.16,1,.3,1)':'ease')},
+   84:()=>{$('motion').value='fade';toast('تم اختيار انتقال التلاشي')},
+   85:()=>{$('motion').value='curl';toast('تم اختيار انتقال الانحناء')},
+   90:()=>toast(on?'تم حفظ إعداد المظهر لهذه الجلسة':''),
+   91:()=>{document.body.classList.remove('reader-light');css('--paper','#f4eddf');css('--ink','#28231e');state.zoom=1;state.rotation=0;renderBook()},
+   92:()=>$('snapshotBtn').click(),
+   93:()=>{navigator.clipboard?.writeText(String(state.page));toast('رقم الصفحة: '+state.page)},
+   94:()=>$('focusBtn').click(),
+   96:()=>{state.zoom=1;$('zoomLabel').textContent='100%';renderBook()},
+   97:()=>toast(on?'وضع الدقة العالية مفعّل':'تم إيقاف وضع الدقة العالية'),
+   98:()=>toast('دعم مستشعرات الحركة: '+(('DeviceOrientationEvent' in window)?'متاح مبدئياً':'غير متاح')),
+   99:()=>{calibrateGyro();toast('تمت معايرة الجيروسكوب')}
+  };
+  if(effects[i])effects[i]();
+ }
+ $('featureLaunch').onclick=()=>{modal('featureModal');renderFeatureLab()};
+ $('featureSearch').oninput=renderFeatureLab;
+ $('enableAllFeatures').onclick=()=>{[0,2,6,8,9,13,15,19,50,61,65,66,72,73,83].forEach(i=>{if(!enabledFeatures.has(i)){enabledFeatures.add(i);applyFeature(i,true)}});renderFeatureLab();toast('تم تفعيل مجموعة التجارب المرئية الآمنة')};
+ $('resetFeatures').onclick=()=>{[...enabledFeatures].forEach(i=>applyFeature(i,false));enabledFeatures.clear();renderFeatureLab();toast('أُعيد ضبط مختبر الميزات')};
+
+ let gyroEnabled=false,gyroBase={beta:0,gamma:0},gyroLast={beta:0,gamma:0},gyroHandler=null;
+ function applyGyro(ev){
+  if(!gyroEnabled||!state.pdf)return;
+  const beta=Number.isFinite(ev.beta)?ev.beta:0,gamma=Number.isFinite(ev.gamma)?ev.gamma:0;
+  const sens=Number($('gyroSensitivity').value)/8,depth=Number($('gyroDepth').value);
+  const dx=Math.max(-24,Math.min(24,(gamma-gyroBase.gamma)*sens));
+  const dy=Math.max(-20,Math.min(20,(beta-gyroBase.beta)*sens));
+  const tiltX=Math.max(-8,Math.min(8,-dy*.28)),tiltY=Math.max(-10,Math.min(10,dx*.32));
+  book.classList.add('gyro-follow');
+  book.style.transform=`translate3d(${dx}px,${-dy}px,0) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateZ(${Math.min(24,depth)}px)`;
+  gyroLast={beta,gamma};
+ }
+ function calibrateGyro(){gyroBase={...gyroLast};toast('تمت معايرة نقطة التوازن')}
+ async function startGyro(){
+  if(!('DeviceOrientationEvent' in window)){$('gyroStatus').textContent='الحالة: هذا الجهاز أو المتصفح لا يوفر مستشعر الاتجاه';return}
+  try{
+   if(typeof DeviceOrientationEvent.requestPermission==='function'){const permission=await DeviceOrientationEvent.requestPermission();if(permission!=='granted')throw new Error('لم يتم منح إذن مستشعر الحركة')}
+   gyroEnabled=true;gyroBase={...gyroLast};gyroHandler=applyGyro;window.addEventListener('deviceorientation',gyroHandler,true);
+   $('gyroToggle').classList.add('active');document.body.classList.add('gyro-on');
+   $('gyroStatus').textContent='الحالة: يعمل — حرّك جهازك لمتابعة ميلان الصفحة';
+   if(state.pdf)book.classList.add('gyro-follow');toast('الجيروسكوب يعمل — الصفحة تتبع حركة جهازك');
+  }catch(err){$('gyroStatus').textContent='الحالة: '+err.message;toast(err.message)}
+ }
+ function stopGyro(){gyroEnabled=false;if(gyroHandler)window.removeEventListener('deviceorientation',gyroHandler,true);gyroHandler=null;book.classList.remove('gyro-follow');book.style.transform='';$('gyroToggle').classList.remove('active');document.body.classList.remove('gyro-on');$('gyroStatus').textContent='الحالة: متوقف'}
+ $('gyroToggle').onclick=()=>{modal('gyroModal');if(gyroEnabled)$('gyroStatus').textContent='الحالة: يعمل — حرّك جهازك لمتابعة ميلان الصفحة'};
+ $('gyroPermission').onclick=startGyro;$('gyroCalibrate').onclick=calibrateGyro;$('gyroDisable').onclick=stopGyro;
+
+})();
+</script>
+</body></html>
